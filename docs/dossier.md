@@ -740,7 +740,10 @@ only at 𝔭.
 ## Open items and next steps (recorded, not started)
 
 The [roadmap](roadmap.md) orders these items into stages toward proofs of conjectural statements for
-specific objects.
+specific objects. The [conjecture register](conjectures.md) distinguishes the external
+literature status (including announced and unaudited preprint results) from these local
+formalization gaps. Neither a literature status change nor a proposed roadmap item changes
+the COMPUTED, PROVED or IMPORTED status of a result in this dossier.
 
 ### The H10/ℚ biextension thread (Dossier II §8)
 | item | status |

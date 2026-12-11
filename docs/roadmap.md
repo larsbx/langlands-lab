@@ -2,7 +2,11 @@
 
 Status: a plan. Nothing below is started unless it is marked done. Each stage names what would
 become PROVED, what stays IMPORTED, and the Lean theorem or test that would mark it complete.
-The [dossier](dossier.md) remains the ledger of what is actually established.
+The [dossier](dossier.md) remains the ledger of what is actually established here.
+The [conjecture and open-question register](conjectures.md) records the distinct
+literature status, scoped theorems, and the December 2026 frontier. Refer to its
+LG-R01–R11 entries for the local acceptance boundaries; an external announcement
+or preprint does not change the lab's proof state.
 
 ## What "proving theorems from the conjectures" can mean here
 
@@ -135,13 +139,26 @@ Breuil, Conrad, Diamond and Taylor). The proposed certificates avoid invoking th
 for E, but still depend on imported Galois constructions and comparison criteria. They are
 not self-contained Lean proofs of modularity.
 
-**Toward open cases.** The same method has proved conjectural statements for specific objects
-where no general theorem applied. Examples are modularity of particular elliptic curves over
-imaginary quadratic fields (Dieulefait, Guerberoff and Pacetti) and paramodularity of particular
-abelian surfaces (Brumer, Pacetti, Poor, Tornaría, Voight and Yasaki). Following them needs a new
-automorphic oracle: Bianchi modular forms over ℚ(i), or Siegel paramodular forms of degree 2.
-Each is a substantial project and is listed here as the horizon of Stage 2, not as a near-term
-step.
+**Toward open cases (LG-R07).** The same method has proved modularity for individual
+objects where no general theorem applied at the time. Examples include elliptic curves
+over imaginary quadratic fields (Dieulefait, Guerberoff and Pacetti) and paramodularity of
+particular abelian surfaces (Brumer, Pacetti, Poor, Tornaría, Voight and Yuen).
+
+The field ℚ(i) is no longer an open general modularity case: Caraiani–Newton
+([arXiv:2301.10509](https://arxiv.org/abs/2301.10509);
+[accepted October 19, 2026](https://spiral.imperial.ac.uk/entities/publication/37d35cb0-d7cd-4bb1-aee9-f5a7c5e1aa09))
+prove modularity of every elliptic curve over each imaginary quadratic field
+where X₀(15) has rank zero, including ℚ(i). Use a Bianchi modular-form oracle over
+ℚ(i) as a calibration against established results. For possible new instances, select a
+field and curve not covered by that theorem or other applicable modularity results;
+record the coverage check before asserting novelty. For genus 2, test coverage against
+the [Boxer–Calegari–Gee–Pilloni modularity theorems](https://arxiv.org/abs/2502.20645)
+as well as existing instance proofs, and distinguish modularity from the exact
+paramodular level and all-local-factor match.
+
+A Bianchi or Siegel paramodular oracle remains a substantial new project at the
+horizon of Stage 2, not a near-term step. See LG-A10, LG-A11 and LG-U01 in the
+[register](conjectures.md).
 
 ## Stage 3: prove instances of Drinfeld's dictionary from finitely many places
 
@@ -193,12 +210,20 @@ L-functions, and zero statistics. The lab works in exact arithmetic without anal
 | 2.1–2.4 | modularity of the 15 curves by Faltings–Serre | one certificate per curve | Livné / Faltings–Serre; form-side Galois construction | residual identification, ramification and test-set sufficiency |
 | 3 | Drinfeld instances from finitely many places | per-curve certificates; Satake inputs | effective comparison, GOS; Drinfeld if used | §3.4 data and justified bound |
 | 4.2 | match hypothesis and its consequences | conditional theorems per curve | the match, until Stage 2 supplies it | 2.4 |
-| 2 horizon | open cases over ℚ(i) or in genus 2 | instance proofs of conjectural statements | the method's criteria | a new automorphic oracle |
+| 2 horizon | Bianchi oracle calibration over ℚ(i), then eligible not-yet-covered objects, or Siegel paramodular oracle | instance certificates; possible conjectural instances only after coverage check | the method's criteria | a new automorphic oracle and literature eligibility review |
 
 Stage 1 comes first as algebraic formalization; its descent and uniqueness work remains
-proposed. The Stage 2 horizon requires new automorphic computations and an applicable
-comparison theorem. Whether a selected object lies outside existing general modularity
-theorems must be checked at that time; this roadmap makes no claim of novelty.
+proposed. Prioritize the abstract-tree Satake input proof in Stage 3 alongside it.
+Stages 2–4 supply comparison and conditional certificates with precise imported
+dependencies. The Stage 2 horizon requires new automorphic computations and an
+applicable comparison theorem; this roadmap makes no claim of novelty.
+
+Beyond these stages, the new function-field Arthur and Ramanujan work
+(LG-F01–F04) motivates a possible higher-rank finite-excursion/Satake laboratory
+(LG-R08). First isolate the exact dual-group invariants, parameter or nilpotent-orbit
+hypotheses and adversarial controls. This is exploratory, not a stage toward
+claiming a proof of geometric Langlands or the Arthur multiplicity formula.
+The lab has not audited the new manuscripts or adopted them as imported theorems.
 
 ## Discipline for every stage
 
