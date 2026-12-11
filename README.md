@@ -15,8 +15,15 @@ match the eigenvalues of Hecke operators with the traces of Frobenius elements, 
 counting points on a curve modulo p and computing a modular form produce the same numbers.
 Parts of this are theorems: class field theory (the case GL₁), modularity of elliptic curves
 over ℚ, and, over function fields such as 𝔽_q(t), Drinfeld's theorem for GL₂, L. Lafforgue's
-for GL_n and V. Lafforgue's construction of Langlands parameters for every reductive group.
-Most of the program is still conjecture.
+for GLₙ and V. Lafforgue's automorphic-to-Galois parametrization for reductive groups.
+The latter is not a full converse or packet classification. The unramified global geometric
+Langlands equivalence in characteristic zero is also a theorem; general number-field
+reciprocity, functoriality and many local, geometric and spectral refinements remain open.
+
+**[Conjectures and open questions](docs/conjectures.md)** — dated field-wide status register:
+established scopes, unresolved extensions, recent announcements and preprint claims, and
+the lab's own proof obligations. It separates the literature frontier from the
+[dossier](docs/dossier.md)'s local evidence and the [roadmap](docs/roadmap.md)'s staged work.
 
 ## What this lab does
 
@@ -185,6 +192,8 @@ tests/                  one file per branch + the Lean gate; all exact, no float
 tools/export_lean_data.py  Python → Lean data bridge (deterministic; checked by the gate)
 proof/langlands/        lake project LanglandsOracles: oracles + kernel-checked certificates
 docs/dossier.md         results ledger
+docs/conjectures.md     literature status and lab open-question register
+docs/roadmap.md         ordered local proof obligations
 ```
 
 ## What is checked and what is assumed
