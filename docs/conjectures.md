@@ -161,12 +161,12 @@ research thread, not a Langlands conjecture.
 
 ## 6. The lab's own open obligations and dependencies
 
-These are explicit **LAB OPEN** questions. Closing one may complete a local
-formalization of a known theorem, not a general conjecture in the register.
+These are internal proof obligations, including scoped closures. Closing one may
+complete a local formalization of a known theorem, not a general conjecture in the register.
 
 | ID | Question / deliverable | Acceptance boundary | Related entries |
 |---|---|---|---|
-| LG-R01 | Complete GL₂ finite-field pseudocharacter reconstruction: split irreducible uniqueness, split reducible case, nonsplit quadratic descent, repeated roots, all-case uniqueness. | New general semisimplicity/descent definitions and Lean theorems from named hypotheses; retain distinct nonsemisimple same-trace controls and odd-characteristic restriction. Existing `pseudochar_rep` covers the split unit-pairing case only. | LG-A05, LG-F03; [Stage 1](roadmap.md), dossier §3.9b. |
+| LG-R01 | GL₂ finite-field reconstruction, descent and semisimple uniqueness. | **PROVED in scope:** `pseudochar_finite_group_field` for finite groups over any odd finite field; `pseudochar_finite_field_cases` for arbitrary groups with explicit trace-case decisions, including all five branches. Remaining: discharge those decisions constructively for arbitrary infinite sources; characteristic two is excluded. Nonsemisimple same-trace control retained. | LG-A05, LG-F03; [Stage 1](roadmap.md), dossier §3.9c. |
 | LG-R02 | Prove abstract tree Satake inputs instead of computing them for small $q$; extend the algebra to central character and higher rank only after that. | Lean theorems for the up/down walk and Hecke recurrence on the abstract regular tree, then composition with existing Satake algebra. No appeal to a sampled lattice tree as general proof. | LG-A03, LG-L01; [roadmap](roadmap.md), dossier §§3.11–3.13. |
 | LG-R03 | Complete finite-prime comparison certificates for the 15 ℚ curves using explicit Livné / Faltings–Serre criteria. | Independent form and curve traces, residual *representation* identification, determinant and ramification, justified completeness of the test set, and separate bad-place compatibility. Name imported theorems. | LG-A02, LG-A10, LG-L02; [Stage 2](roadmap.md). |
 | LG-R04 | Explicit function-field GL₂ curve–form matching from a proven finite comparison bound. | Certify conductor, local factors and sufficient place set against an applicable comparison criterion; distinguish comparing established automorphic representations from attaching one to the curve. | LG-A04; [Stage 3](roadmap.md). |
@@ -176,10 +176,11 @@ formalization of a known theorem, not a general conjecture in the register.
 | LG-R08 | Explore higher-rank finite excursion and Satake models relevant to the new Arthur-filtration questions. | Define the dual group and exact coefficient ring, invariant/evaluation identities and negative controls; isolate any nilpotent-orbit/parameter enhancement assumption. Finite analogues cannot establish the geometric existence or full automorphic decomposition. | LG-A05–A07, LG-F01–F04. |
 | LG-R09 | Quantify what the Branch 2 Frobenius-trace floor can hide, and characterize the relation of finite supersingular graphs to expanding families. | State a finite algebraic inequality/comparison and exact spectral certificates; do not infer analytic Selberg bounds from finite graphs. | LG-A07, LG-A13; dossier §2.6 and next steps. |
 | LG-R10 | Construct directly specified rank-two local systems over the function field and investigate Drinfeld modular forms beyond the rank-one Carlitz model. | Specify the local system, ramification and coefficients, derive exact Frobenius data independently, and distinguish the rank-one carrier from higher-rank constructions. | LG-A04–A05, LG-G02; dossier Branch 3 next steps. |
-| LG-R11 | Extend the finite-coefficient excursion chain to an appropriate ℓ-adic coefficient/topological setting. | Prove coefficient and descent hypotheses, continuity of the reconstructed representation and compatibility across levels. The geometric origin of genuine excursion data (shtukas) is an independent imported construction, not a property of arbitrary finite inputs. | LG-A05, LG-L02; dossier §3.9b. |
+| LG-R11 | Extend the finite-coefficient excursion chain to an appropriate ℓ-adic coefficient/topological setting. | Prove coefficient and descent hypotheses, continuity of the reconstructed representation and compatibility across levels. The geometric origin of genuine excursion data (shtukas) is an independent imported construction, not a property of arbitrary finite inputs. | LG-A05, LG-L02; dossier §3.9c. |
 
-**Research priority.** LG-R01 and LG-R02 are the closest internal theorem
-closures; LG-R03–R05 turn existing independent arithmetic into justified
+**Research priority.** LG-R01 is closed in the finite-group scope and conditional
+on named case decisions for arbitrary groups; LG-R02 is the next internal theorem
+closure. LG-R03–R05 turn existing independent arithmetic into justified
 instance certificates. LG-R06 is parallel rank-one formalization. LG-R07
 requires a new automorphic oracle; LG-R08–R10 are exploratory, dependent on
 precise source hypotheses and new invariant theory or arithmetic constructions.

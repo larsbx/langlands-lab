@@ -35,7 +35,10 @@ exists today.
   2-dimensional pseudocharacter for GL₂ over every commutative semiring
   (`gl2_ring_pseudocharacter`). A 2-dimensional pseudocharacter is the trace of an explicit
   representation in the split, absolutely irreducible case, for every group (`pseudochar_rep`).
-  Composed for GL₂(ℤ/n), these give excursion data ⇒ representation (`excursion_rep_Zmod`).
+  The finite-field completion covers all five branches and semisimple
+  conjugacy uniqueness for finite groups (`pseudochar_finite_group_field`), with explicit
+  case decisions for arbitrary source groups (`pseudochar_finite_field_cases`).
+  `excursion_finite_group_field` composes the complete result.
   Satake for PGL₂ holds for every q, from two inputs computed on the tree.
 - **Certified in the kernel.** The mod-ℓ Galois images of the lab's 15 elliptic curves (Cremona's
   11a1 to 101a1): S₃ or C₂ for ℓ = 2, full GL₂(𝔽_ℓ) for every prime ℓ from 7 to 31, and for ℓ = 5
@@ -44,51 +47,30 @@ exists today.
   field theory for GL₁ on 37a1, and Drinfeld's dictionary for specific curves over 𝔽₂(t) and
   𝔽₃(t).
 
-## Stage 1: close the GL₂ excursion chain with finite coefficients
+## Stage 1: GL₂ reconstruction with finite coefficients (PROVED in stated scope)
 
-**Goal theorem.** Let Γ be any group and k a finite field of odd characteristic. Every
-2-dimensional trace pseudocharacter T : Γ → k (T(1) = 2, centrality, and the
-Frobenius–Procesi identity of `PseudocharRep.lean`) is the trace of a semisimple representation over k, unique
-up to conjugacy. Composed with `gl2_pseudocharacter`, every excursion datum for GL₂ with values
-in k would then yield such a representation, unique up to conjugacy. This is a proposed
-algebraic reconstruction theorem, not an existing Lean result or a
-construction of a continuous arithmetic Galois parameter. The goal is to prove it without
-importing the reconstruction theorem. Continuity and the geometric origin of the excursion
-data are separate obligations.
+**Theorem.** Over an arbitrary finite field of odd characteristic, every
+rank-two trace pseudocharacter on a finite group has a semisimple GL₂
+realization, unique up to simultaneous base-field conjugacy.
+`pseudochar_finite_group_field` proves this in core Lean; `pseudochar_finite_field_cases`
+proves the corresponding theorem for arbitrary groups with explicit trace-case decisions.
+See [dossier §3.9c](dossier.md) for exact hypotheses, proof ladder and controls.
 
-1. **Uniqueness in the absolutely irreducible case** (`pseudochar_rep_unique`). Any
-   representation with trace T is conjugate to the constructed one. Approach: in any such ρ′, the
-   image of e = κ(g − μ) is a rank-one idempotent matrix. A vector spanning its image, together
-   with ρ′(x₀) applied to a vector of the complementary line, gives a basis in which ρ′ has the
-   constructed entries.
-2. **The reducible case** (`pseudochar_rep_reducible`). If the pairing B vanishes identically,
-   the (1,1) entry identity `entry_a` says a(xy) = a(x)a(y). So a and d = T − a are characters,
-   and the semisimple representation is diag(a, d).
-3. **Distinct eigenvalues only over the quadratic extension.** Suppose no g has distinct
-   eigenvalues in k, but some g has distinct roots of X² − T(g)X + D(g) in k′ = k[X]/(that
-   polynomial), the field with |k|² elements. Separate the absolutely irreducible unit-pairing
-   case from the zero-pairing case over k′.
-   The former uses the split construction; the latter produces a sum of two characters,
-   possibly exchanged by Frobenius, which need not split over k. Descend the resulting
-   semisimple representation and prove uniqueness over k. Trace values in k alone are not
-   a descent proof for an arbitrary representation. Finite-field Schur-index arguments
-   motivate this step; they must themselves be proved here or labelled IMPORTED.
-4. **Every element has a repeated eigenvalue, even over k̄.** Then T(g)² = 4D(g) for all g.
-   Show that χ = T/2 is multiplicative, so the semisimple representation is χ ⊕ χ.
+| Substage | Status and Lean endpoint |
+|---|---|
+| 1.1 | PROVED — split nonzero pairing, actual basis and conjugator: `pseudochar_rep_unique`. |
+| 1.2 | PROVED — split zero pairing: `pseudochar_rep_reducible`, `split_reducible_unique`. |
+| 1.3 | PROVED — nonsplit quadratic reconstruction: `Quad.fieldLaw`, `finite_norm_surjective`, `quadratic_reducible_descend`, `quadratic_irreducible_descend`, `nonsplit_unique`, `conjugacy_descends`. |
+| 1.4 | PROVED — repeated roots and uniqueness: `repeated_character`, `repeated_unique`. |
+| Composition | PROVED — `excursion_finite_group_field` for any finite coefficient field. |
 
-The cases are exhaustive. Either some g has distinct eigenvalues in k, which is handled by
-`pseudochar_rep` and item 2; or only over k′, which is item 3; or over neither, which is item 4.
-This partitions the eigenvalue possibilities, not all proof obligations. Prove that the
-nonzero pairing yields the required unit witness over a field, and prove semisimple uniqueness
-in the reducible, descended and repeated-root cases separately. Item 1 covers only absolute
-irreducibility; nonsemisimple extensions can share a trace without being conjugate.
-
-**Stays IMPORTED.** V. Lafforgue's construction of the excursion data themselves, from the
-cohomology of moduli spaces of shtukas. Formalizing that is far outside this lab.
-**Prerequisites.** `PseudocharRep.lean` and `RingNorm.lean` supply the split construction,
-not finite-field descent, semisimplicity or general uniqueness. Those require new definitions
-and proofs. `excursion_rep_Zmod` currently composes the construction for ℤ/n; extension to
-arbitrary finite coefficient fields also needs a formal composition theorem.
+Finite enumerations discharge the zero/nonzero branch choices. For an arbitrary
+infinite source group, the new theorem requires `TraceBranchDecisions`; do not
+implicitly assume a decidable existential over that group or import classical
+choice. This is the remaining constructive generality gap. Characteristic two
+is excluded. The construction of excursion data from shtukas remains IMPORTED,
+and continuity plus compatibility across ℓ-adic levels are separate LG-R11
+obligations.
 
 ## Stage 2: prove modularity of specific curves by the Faltings–Serre method
 
@@ -204,16 +186,17 @@ L-functions, and zero statistics. The lab works in exact arithmetic without anal
 
 | stage | deliverable | becomes PROVED or KERNEL | stays IMPORTED | prerequisite |
 |---|---|---|---|---|
-| 1.1–1.2 | uniqueness and the reducible case | `pseudochar_rep_unique`, `pseudochar_rep_reducible` | none if proved internally | split construction; uniqueness definitions |
-| 1.3–1.4 | finite fields, all cases | the goal theorem of Stage 1 | none if descent is proved internally | 1.1–1.2; descent and all-case uniqueness |
+| 1.1–1.2 | **DONE** split uniqueness and reducible case | `pseudochar_rep_unique`, `pseudochar_rep_reducible`, `split_reducible_unique` | none | split roots and field/half laws |
+| 1.3–1.4 | **DONE in scope** finite groups/fields; arbitrary source with explicit decisions | `pseudochar_finite_group_field`, `pseudochar_finite_field_cases`; base-field uniqueness | no algebraic reconstruction/descent theorem imported | finite field carrier, odd characteristic, source enumeration or case decisions |
 | 4.1 | Sturm congruences | per-pair congruence certificates | Sturm's theorem | modular-symbol coefficients |
 | 2.1–2.4 | modularity of the 15 curves by Faltings–Serre | one certificate per curve | Livné / Faltings–Serre; form-side Galois construction | residual identification, ramification and test-set sufficiency |
 | 3 | Drinfeld instances from finitely many places | per-curve certificates; Satake inputs | effective comparison, GOS; Drinfeld if used | §3.4 data and justified bound |
 | 4.2 | match hypothesis and its consequences | conditional theorems per curve | the match, until Stage 2 supplies it | 2.4 |
 | 2 horizon | Bianchi oracle calibration over ℚ(i), then eligible not-yet-covered objects, or Siegel paramodular oracle | instance certificates; possible conjectural instances only after coverage check | the method's criteria | a new automorphic oracle and literature eligibility review |
 
-Stage 1 comes first as algebraic formalization; its descent and uniqueness work remains
-proposed. Prioritize the abstract-tree Satake input proof in Stage 3 alongside it.
+Stage 1 is proved in its finite-group scope, with the explicit case-decision
+boundary for arbitrary groups. Prioritize the abstract-tree Satake input proof
+in Stage 3 next, and keep LG-R11 continuity and compatible ℓ-adic reconstruction separate.
 Stages 2–4 supply comparison and conditional certificates with precise imported
 dependencies. The Stage 2 horizon requires new automorphic computations and an
 applicable comparison theorem; this roadmap makes no claim of novelty.

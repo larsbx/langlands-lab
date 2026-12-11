@@ -18,6 +18,10 @@ import LanglandsOracles.ExcursionGL2
 import LanglandsOracles.ExcursionGL2Ring
 import LanglandsOracles.RingNorm
 import LanglandsOracles.PseudocharRep
+import LanglandsOracles.PseudocharCompletion
+import LanglandsOracles.QuadraticTraceDescent
+import LanglandsOracles.FinitePseudochar
+import LanglandsOracles.PseudocharCompletionControls
 import LanglandsOracles.ImageMod3
 import LanglandsOracles.Generation
 import LanglandsOracles.ImageMod2

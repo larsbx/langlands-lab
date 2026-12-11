@@ -91,6 +91,12 @@ trust, plus a growing formal account of the steps that connect the two sides.
   λ − μ a unit, and there are x₀, y₀ for which the off-diagonal pairing B(x₀, y₀) is a unit.
   These are the explicit split and unit-pairing hypotheses of `pseudochar_rep`. Composed for GL₂(ℤ/n),
   these give a proved chain from excursion data to a representation in that case.
+  The new `pseudochar_finite_group_field` proves all five reconstruction branches,
+  including nonsplit quadratic descent and base-field uniqueness among semisimple
+  realizations, for any finite group and odd finite coefficient field.
+  `pseudochar_finite_field_cases` covers arbitrary source groups with explicit
+  zero/nonzero branch decisions; `excursion_finite_group_field` composes the result.
+  See dossier §3.9c for the exact theorem, proof and controls.
 - **Galois images certified from point counts.** For the lab's 15 elliptic curves of prime
   conductor at most 101 (Cremona's 11a1 to 101a1), the Lean kernel certifies that the mod-ℓ
   Galois image is the whole of GL₂(𝔽_ℓ) for every prime ℓ from 7 to 31, and for ℓ = 5 on 14 of
@@ -105,9 +111,10 @@ trust, plus a growing formal account of the steps that connect the two sides.
   These are reusable for further formal work on the program.
 
 The [dossier](docs/dossier.md) records every result with its status, the exact scope of each
-certificate, and, in its last section, the open items and next steps. Among them: the reducible
-case of pseudocharacter ⇒ representation, uniqueness up to conjugacy in general, and proving the
-inputs to Satake for the abstract tree rather than computing them. The
+certificate, and, in its last section, the open items and next steps. The
+finite-field reconstruction and descent are proved in the scope above.
+Remaining obligations include constructive case decisions for arbitrary infinite
+sources, ℓ-adic continuity, and proving the inputs to Satake for the abstract tree. The
 [roadmap](docs/roadmap.md) orders those next steps toward proofs of conjectural statements for
 specific objects, and says what each stage would prove and what it would still assume.
 
@@ -129,7 +136,7 @@ that fails, never skips, when Lean is missing.
 ```
 pip install -e '.[test]'
 curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y   # Lean gate
-pytest                      # all branches + Lean gate, 658 tests (~40 s with a warm lake cache; first Lean build ~7 min, 4 cores)
+pytest                      # all branches + Lean gate, 670 tests (first Lean build may take several minutes)
 pytest tests/test_branch2_trace_formula.py
 pytest tests/test_branch1_gl1.py
 pytest tests/test_branch3_carlitz.py
@@ -152,7 +159,7 @@ What each branch computes, and which theorem a match instantiates:
 | 1 | E = 37a1 mod p, modulus 2P₀ | generalized Jacobian J_𝔪(𝔽_p) as pairs with its 2-cocycle; ray class characters; L_𝔪(χ, T) as Euler products | ramified geometric CFT for GL₁ (Rosenlicht–Serre): conductor-2 Artin–Schreier characters have L of degree 2 satisfying the Riemann hypothesis |
 | 1 | Poincaré biextension of 37a1 over ℚ (minimal model) | monic Miller frame (t = x/y at O), both partial laws as factor systems, exchange ratio on all nine ord_O strata; the strict second law β₂ = (−1)^{u(a)δu(c)}·g_{c₁,c₂}(a) | Law B = Deligne tame-symbol sign, proved stratum-uniformly (sign algebra in Lean for any group); exchange holds strictly for the corrected β₂; over 𝔽_q the m-fold commutator is the Weil pairing on the nose, and E^∨(𝔽_p)[ℓ] parametrises the order-ℓ characters of Pic⁰ (geometric CFT duality); κ_tame and the Miller chain are elliptic-net (EDS) quotients |
 | 3 | Carlitz module over 𝔽_p[t] | C_P ≡ x^{|P|} (mod P); Frob_P = C_P on C[M]; splitting degrees = ord of P in (A/ann λ)^× | function-field CFT for GL₁ (Carlitz–Hayes) |
-| 3 | excursion algebra (Lean) | Lafforgue's relations (E1)–(E3) as a structure; `ofHom` proves every ρ: Γ → Ĝ gives excursion data; Hecke = excursion at (Frob, 1); Procesi identity proved over every commutative semiring (independent kernel cross-check on GL₂(𝔽₂), structural signed-form proof on GL₂(𝔽₃)); mod-3 parameter of 37a1 at Frob_p vs Brandt/point-count a_p; images certified in the kernel: ρ̄₂ (all 15 curves: S₃ or C₂), ρ̄₃ (37a1), ρ̄₅ (14 curves) and ρ̄₇, ρ̄₁₁, ρ̄₁₃, ρ̄₁₇, ρ̄₁₉, ρ̄₂₃, ρ̄₂₉, ρ̄₃₁ (all 15) full, by word certificates against a fixed generating set; pseudocharacter ⇒ representation found by kernel search on GL₂(𝔽₃), unique up to conjugacy, and constructed from T alone for every group in the split, absolutely irreducible case (Rouquier, `pseudochar_rep`); mod-5, mod-7 images of all 15 curves forced from point counts | the shape "Galois side = commutative algebra of operators on automorphic functions"; the converse proved for GL₁, and for GL₂ when some element has distinct eigenvalues in the coefficients and the pseudocharacter is absolutely irreducible |
+| 3 | excursion algebra (Lean) | Lafforgue's relations (E1)–(E3) as a structure; `ofHom` proves every ρ: Γ → Ĝ gives excursion data; Hecke = excursion at (Frob, 1); Procesi identity proved over every commutative semiring (independent kernel cross-check on GL₂(𝔽₂), structural signed-form proof on GL₂(𝔽₃)); mod-3 parameter of 37a1 at Frob_p vs Brandt/point-count a_p; images certified in the kernel: ρ̄₂ (all 15 curves: S₃ or C₂), ρ̄₃ (37a1), ρ̄₅ (14 curves) and ρ̄₇, ρ̄₁₁, ρ̄₁₃, ρ̄₁₇, ρ̄₁₉, ρ̄₂₃, ρ̄₂₉, ρ̄₃₁ (all 15) full, by word certificates against a fixed generating set; pseudocharacter ⇒ representation found by kernel search on GL₂(𝔽₃), unique up to conjugacy, and constructed from T alone for every group in the split, absolutely irreducible case (Rouquier, `pseudochar_rep`); mod-5, mod-7 images of all 15 curves forced from point counts | the shape "Galois side = commutative algebra of operators on automorphic functions"; the converse proved for GL₁, and for GL₂ all finite-field branches for finite groups, with explicit case decisions for arbitrary groups; see dossier §3.9c |
 | 3 | Satake for PGL₂ (Lean) | 𝒮(A_n) = horocycle profile of the sphere, closed form, twisted W-invariance, Hecke relation ↦ χ₁ = X + qX⁻¹, 𝒮(A_n) = χ_n − χ_{n−2}, q-Clebsch–Gordan, ball = χ_n, surjectivity onto the invariants — all PROVED for every q; the inputs computed on the lattice tree; T(𝔭ⁿ) on Drinfeld eigenforms vs point counts over 𝔽_{qⁿ} | Satake isomorphism H(G, K) ≅ ℤ[q][X^{±1}]^W with Ĝ = SL₂; unramified local L-factor 1/(1 − aY + qY²) |
 | 3 | Bruhat–Tits tree of PGL₂(𝔽_q((1/t))) | GL₂(𝔽_q[t]) reduction (Serre's half-line computed), Γ₀(𝔫)\𝒯 via ℙ¹(A/𝔫), cuspidal harmonic cochains, Hecke operators T_𝔭; elliptic curves over 𝔽₂(t) with a_𝔭 by point counts and L(E,T) by Euler product | Gekeler's genus, Drinfeld's Ramanujan bound, Drinfeld's dictionary for GL₂: the level-t³ and level-t⁴ eigenforms over 𝔽₂(t) are y² + txy = x³ + x and y² + txy + t²y = x³ + x + t³ + t² + t |
 
@@ -229,9 +236,11 @@ docs/roadmap.md         ordered local proof obligations
   pseudocharacter ⇒ parameter, is proved for every group and every commutative ring with 2
   invertible when some element has distinct eigenvalues in the coefficients and the pairing
   B(x₀, y₀) is a unit (`pseudochar_rep`, composed with excursion data in `excursion_rep_Zmod`);
-  the reducible case, extension of scalars and uniqueness in general remain imported, and the
-  finite instances certify the mod-ℓ parameters at Frobenius elements (as matrices up to
-  conjugacy, with trace a_p and determinant p), not the ℓ-adic parameter itself.
+  the complete finite-field reconstruction, including reducible and nonsplit descent and
+  semisimple uniqueness over the original field, is proved in `FinitePseudochar.lean`
+  for finite groups, with explicit decisions for infinite sources. The mod-ℓ finite
+  Frobenius instances do not certify the ℓ-adic parameter itself or the geometric origin
+  of the excursion data.
 - Satake (`Satake.lean`) is proved for every q from two inputs stated as definitions: the tree seen
   from an end (the up-then-down walk) and the Hecke relation A₁A_n = A_{n+1} + qA_{n−1}; both are
   computed on the lattice tree for small q, not proved for the abstract tree.
