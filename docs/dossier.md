@@ -774,12 +774,148 @@ or a realization; the fine projection can. These are controls, not a
 proof of general compactness. No additional axiom beyond propext /
 Quot.sound is used.
 
-**Remaining LG-R11 obligations.** Binding a concrete Galois group and its
-excursion trace to the supplied topological data remains external.
-Higher powers ℓⁿ are not fields: the finite-field theorem cannot be
-applied levelwise to them. Need compatible integral reconstruction over
-local rings, reduction-compatible choices and an inverse-limit
-representation, and ultimately the desired ℓ-adic coefficient setting.
+**Remaining LG-R11 obligations of this layer.** Binding a concrete Galois
+group and its excursion trace to the supplied topological data remains
+external. Higher powers ℓⁿ are not fields; the finite-field theorem cannot
+be applied levelwise to them. §3.9f addresses integral reconstruction
+with the appropriate residual unit hypotheses and proves that the
+unrestricted residually reducible extension is false.
+
+### 3.9f Integral ℓ-adic lifting, conjugacy and obstruction (PROVED in stated scopes, 2026-12-12)
+
+**Theorem (unit-pairing branches).** Let a group Γ have a compatible
+family of rank-two trace pseudocharacters T_n over a tower of commutative
+rings R_n whose adjacent reductions are surjective with an explicit
+section and square-zero kernel. Suppose R_0 is an odd finite field, with
+a splitting element having distinct roots after at most quadratic
+extension, and a specified nonzero residual pairing. In the split case
+supply a `SplitWitness`; in the nonsplit case the finite-field lemma
+`nonsplit_residual_witness` constructs a norm-normalized
+`NonsplitWitness` from the explicit branch hypotheses. The quadratic
+algebra parameter must be compatible across levels with nonsquare
+residual value. Then:
+
+- `split_adic_realization` and `nonsplit_adic_realization` give a
+  representation over the literal inverse-limit coefficient ring, with
+  trace the coherent family T, not merely an independently chosen
+  realization at each level.
+- `split_adic_unique` and `nonsplit_adic_unique` prove actual
+  simultaneous conjugacy of any two integral realizations with that
+  trace by a matrix with a two-sided inverse in the same ring.
+- `split_tower_continuous` and `nonsplit_tower_continuous` give
+  coordinatewise matrix continuity for a compact directed finite-quotient
+  source with pointwise continuous traces at each finite coefficient level.
+  This is the inverse-limit cylinder continuity condition under the
+  supplied source topology.
+
+These are the split and nonsplit residual unit-pairing cases (the
+absolutely irreducible branches of §3.9c). No nonzero element of a
+nonfield ring is presumed invertible. The theorem is not stated for
+arbitrary residual traces without the specified splitting witnesses.
+
+**Proof ladder.**
+
+1. `IntegralTraceTower.lean`: the literal Rouquier entries are polynomial
+   in trace values and supplied inverse witnesses. Coefficient maps
+   commute with them (`CoeffMap.map_rho`). If a·u = 1 below a
+   square-zero transition, lift u to b and correct by 2b−ab².
+   A simple root r lifts to r′−vP(r′), with v a lifted inverse
+   derivative. The two errors multiply to zero in the kernel. This
+   proves `SquareZeroReduction.liftWitness`: one residual split witness
+   recursively supplies all higher witnesses, without countable choice.
+2. `ModularTraceTower.lean`: the native ring `Fin (ℓ^(n+1))`
+   is the modular coefficient ring. Modulo the preceding power,
+   two kernel entries multiply to zero because
+   ℓ^(n+2) divides ℓ^(2n+2). The least representative is an explicit
+   section. `modPowerTower` supplies all transition data for ℓ>0;
+   the residual field hypothesis for reconstruction is separate.
+3. `IntegralTraceDescent.lean`: extend coordinatewise to the quadratic
+   algebra. Simple-root uniqueness forces the lifted roots to remain
+   exchanged by conjugation. Hermitian symmetry gives a base-valued
+   diagonal pairing u. If z is a lift of its previous norm witness and
+   N(z) has inverse, multiply z by 1 + half·(u−N(z))·N(z)⁻¹.
+   The square-zero error proves the norm is exactly u. This recursively
+   lifts the norm witness and gives the explicit action
+   v ↦ a·v + b·bar(v) on base coordinates, with matrix reduction
+   commuting with descent. No field descent is used on R_n for n>0.
+4. `IntegralTraceUniqueness.lean`: start with a residue-field conjugator
+   from §3.9c. Lift its columns through the spectral projections and
+   make the determinant invertible by the same unit correction.
+   The off-diagonal unit pairing normalizes the second column; the
+   normalization reduces to the prescribed previous conjugator.
+   Thus there is one compatible conjugator, not merely a sequence
+   of conjugacy-class assertions. For nonsplit data, build compatible
+   conjugators over the quadratic tower. At the residual field select
+   one of the real part, real plus imaginary, or real minus imaginary
+   by the degree-two determinant argument. That fixed pencil member
+   remains invertible at every higher level; its inverse lifts.
+5. `AdicCoefficientLimit.lean`: construct `CoefficientLimit` as a
+   commutative ring of coherent scalar sequences. Assemble matrices
+   entrywise, proving the unit, group law, trace and inverse equations
+   in the ring. For the power tower `AdicIntegers` is the defining
+   inverse-limit ring of ℓ-adic integers. The `*_adic_unique` theorems
+   assemble actual integral simultaneous conjugators. A supplied
+   coefficient homomorphism transports the representation via
+   `CoeffMap.map_trace_rep`.
+
+**Positive reducibility scopes.** `IntegralReducible.lean` lifts a
+simple residual gap without assuming an off-diagonal unit. If the
+pairing is identically zero **at every coefficient level** after those
+root lifts, `SquareZeroTower.zero_pairing_tower_realization` constructs
+the diagonal characters, and `nonsplit_zero_pairing_tower` descends
+the exchanged characters from a compatible quadratic tower. The
+separate `compatible_character_sum` theorem assembles two supplied
+compatible characters over the actual coefficient ring, including
+coincident residual characters. Neither a zero residual pairing nor
+residual reducibility alone implies these additional hypotheses.
+
+**A genuine obstruction (PROVED).** The unrestricted residually reducible
+integral lifting claim is false, even for an actual compatible trace
+tower. `IntegralObstruction.lean` uses the weighted quadratic matrices
+`[[a,b],[3·bar(b),bar(a)]]` over the algebra
+(ℤ/3ⁿℤ)[θ]/(θ²−2).
+Take the group of coherent sequences of two-sided units of this form,
+with inverses also of the form. The trace is base-valued and satisfies
+the Procesi identity at every level. Its residue decomposes into the
+two diagonal characters over F₉ (`AdicCounterexample.residual_reducible`).
+
+The actual group elements i and h=1+j, with i=θ, have five mod-9 trace
+values T(i)=0, T(i²)=4, T(h)=2, T(h²)=8, T(ih)=0. Any base
+representation would give X=ρ(i) and Y=ρ(h)−I with tr(X)=0, det(X)=7,
+tr(Y)=0, det(Y)=6, tr(XY)=0. Reduction gives a nonsplit X over F₃
+and a traceless nilpotent Y orthogonal to X. The exact finite
+anisotropy control forces Y=0 mod 3. All entries of Y are therefore
+in the square-zero mod-9 kernel, but Cayley–Hamilton requires
+Y²=3I, a contradiction. This proves
+`AdicCounterexample.no_adic_integral_realization` over the actual
+coefficient inverse limit, not just one failed lift search. The
+counterexample does not by itself prove nonexistence over a
+fraction field without an additional integral-lattice theorem.
+
+**Controls and verification.** The Lean fixtures instantiate D₈ split
+and Q₈ nonsplit lifting over 3, 9, 27 with exact matrix reductions, a
+nontrivial norm correction, a basis perturbation invisible modulo
+3 and its integral conjugator, both exact zero-pairing branches,
+nonunit and skipped-level negative controls, and the mod-9
+anisotropy obstruction. `tests/test_adic_descent.py` independently
+checks Newton lifting against finite searches, literal Q₈ matrices,
+norm corrections, integral basis change, reducible cases and the
+obstruction. These bounded checks are COMPUTED; the stated general
+theorems are PROVED. The proof and controls are in `Audit.lean`,
+with no axiom beyond propext / Quot.sound.
+
+**Remaining LG-R11 boundaries.** The split and nonsplit unit-pairing
+integral reconstruction/uniqueness, coordinatewise continuity and
+inverse-limit coefficient ring are now PROVED in their explicit
+hypotheses. The unrestricted residually reducible claim is REFUTED,
+not a backlog obligation. Remaining research is to characterize
+which nonunit-pairing or repeated-root traces admit a base-ring or
+base-field realization (and which integral lattices are conjugate),
+to instantiate concrete Galois/continuous excursion input, and to
+bind the inverse-limit integer ring to an explicit fraction-field
+construction/valuation when needed. The geometric origin of genuine
+excursion data and arithmetic Langlands reciprocity are not established
+by this algebraic layer.
 
 
 
@@ -1002,5 +1138,7 @@ the COMPUTED, PROVED or IMPORTED status of a result in this dossier.
     hypotheses, including local constancy of the realization. For arbitrary abstract
     groups without coverage, constructive existence remains open. Instantiate the actual
     profinite topology and develop compatible ℓ-adic reconstruction (LG-R11).
-    §3.9e supplies the finite-quotient neighborhood adapter; the concrete
-    compactness and continuous trace inputs remain hypotheses.
+    §3.9e supplies the finite-quotient neighborhood adapter. §3.9f proves
+    integral and inverse-limit reconstruction plus uniqueness in the unit-pairing
+    cases, and refutes unrestricted residual-reducible lifting. Concrete
+    compactness, continuous trace inputs and the fraction-field adapter remain.

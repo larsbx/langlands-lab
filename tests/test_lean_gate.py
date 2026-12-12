@@ -42,7 +42,7 @@ def test_lean_axiom_audit():
     assert r.returncode == 0, r.stdout + r.stderr
     assert "sorryAx" not in r.stdout and "ofReduceBool" not in r.stdout, r.stdout
     assert "Classical.choice" not in r.stdout, r.stdout
-    assert r.stdout.count("depends on axioms") + r.stdout.count("does not depend on any axioms") == 168
+    assert r.stdout.count("depends on axioms") + r.stdout.count("does not depend on any axioms") == 430
     # The complete trace theorem and every exceptional branch must be
     # present, not just an unchanged count of audited declarations.
     for name in (
@@ -65,5 +65,16 @@ def test_lean_axiom_audit():
         "descended_trace2", "pseudochar_profinite_factor", "pseudochar_profinite_continuous",
         "excursion_profinite_continuous", "Controls.coarse_level_invalid",
         "Controls.actual_level_required", "Controls.profinite_c4_instance",
+        "SquareZeroReduction.liftWitness", "modPowerTower", "normLift_correct",
+        "SquareZeroTower.split_tower_realization", "SquareZeroTower.nonsplit_tower_realization",
+        "SquareZeroTower.split_tower_continuous", "SquareZeroTower.nonsplit_tower_continuous",
+        "SquareZeroReduction.liftConjugator", "SquareZeroTower.split_tower_unique",
+        "nonsplit_tower_unique_pair", "SquareZeroTower.zero_pairing_tower_realization",
+        "nonsplit_zero_pairing_tower", "split_adic_realization", "split_adic_unique",
+        "nonsplit_adic_realization", "nonsplit_adic_unique", "compatible_character_sum",
+        "AdicCounterexample.compatible_trace", "AdicCounterexample.residual_reducible",
+        "AdicCounterexample.no_adic_integral_realization",
+        "Controls.nonsplit_compatible_matrices", "Controls.lifted_conjugator_control",
+        "Controls.split_zero_integral_control", "Controls.nonsplit_zero_integral_control",
     ):
         assert f"'Oracles.PseudocharRep.{name}'" in r.stdout

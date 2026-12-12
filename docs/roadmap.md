@@ -58,7 +58,7 @@ realization, unique up to simultaneous base-field conjugacy.
 theorem is preserved, and `pseudochar_compact_continuous` proves the corresponding
 locally constant realization under explicit compactness and product-neighborhood
 hypotheses, without finite generation. `pseudochar_finite_field_cases` applies to
-arbitrary groups with explicit trace-case decisions. See [dossier §§3.9c–e](dossier.md).
+arbitrary groups with explicit trace-case decisions. See [dossier §§3.9c–f](dossier.md).
 
 | Substage | Status and Lean endpoint |
 |---|---|
@@ -69,6 +69,8 @@ arbitrary groups with explicit trace-case decisions. See [dossier §§3.9c–e](
 | 1.5 | PROVED — positive row-separation bound, finite generator saturation and finite probe completeness; `pseudochar_finitely_generated_field`. |
 | 1.6 | PROVED — two compactness passes and the trace-row group quotient; `pseudochar_compact_continuous` (explicit topology hypotheses). |
 | 1.7 | PROVED — compact directed finite-quotient cylinder basis + pointwise trace continuity imply factorization and continuous realization on one actual quotient; `pseudochar_profinite_factor`. |
+| 1.8 | PROVED — square-zero lifting, native prime-power transition, split and nonsplit unit-pairing inverse-limit realization and integral conjugacy; `split_adic_realization`, `nonsplit_adic_realization`, `split_adic_unique`, `nonsplit_adic_unique`. |
+| 1.9 | PROVED in scope — both zero-pairing tower branches and compatible character sums. REFUTED — unrestricted residually reducible integral realization (`AdicCounterexample.no_adic_integral_realization`). |
 | Composition | PROVED — `excursion_finite_group_field`, `excursion_finitely_generated_field`, `excursion_compact_continuous`, `excursion_profinite_continuous`. |
 
 Finite coverage discharges the branch choices. Without finite generation,
@@ -77,9 +79,12 @@ existence is still open; only the double-negated existence and stable
 row-separation bound hold unconditionally. Characteristic two is excluded.
 The geometric construction of excursion data remains IMPORTED. The finite-field
 profinite adapter now consumes the compact directed quotient basis and
-pointwise trace continuity directly (§3.9e). Concrete Galois data still
-must instantiate these hypotheses. Compatibility across ℓ-adic
-levels is a separate LG-R11 obligation.
+pointwise trace continuity directly (§3.9e). Concrete Galois data still must instantiate these hypotheses.
+The integral unit-pairing branches now lift with literal matrix
+compatibility, integral uniqueness and coordinatewise continuity.
+LG-R11 retains the fraction-field/topology adapter, concrete Galois
+inputs, and characterization of the admissible residually reducible
+cases; the unrestricted integral claim is formally refuted.
 
 ## Stage 2: prove modularity of specific curves by the Faltings–Serre method
 
@@ -196,7 +201,7 @@ L-functions, and zero statistics. The lab works in exact arithmetic without anal
 | stage | deliverable | becomes PROVED or KERNEL | stays IMPORTED | prerequisite |
 |---|---|---|---|---|
 | 1.1–1.2 | **DONE** split uniqueness and reducible case | `pseudochar_rep_unique`, `pseudochar_rep_reducible`, `split_reducible_unique` | none | split roots and field/half laws |
-| 1.3–1.7 | **DONE in scope** finite fields and finitely generated or compact locally constant sources; arbitrary source with explicit decisions | `pseudochar_finitely_generated_field`, `pseudochar_compact_continuous`; base-field uniqueness | no algebraic reconstruction/descent theorem imported | finite field carrier, odd characteristic, generation/compact coverage or case decisions |
+| 1.3–1.9 | **DONE in scope** finite fields and finitely generated or compact locally constant sources; arbitrary source with explicit decisions | `pseudochar_finitely_generated_field`, `pseudochar_compact_continuous`; base-field uniqueness | no algebraic reconstruction/descent theorem imported | finite field carrier, odd characteristic, generation/compact coverage or case decisions |
 | 4.1 | Sturm congruences | per-pair congruence certificates | Sturm's theorem | modular-symbol coefficients |
 | 2.1–2.4 | modularity of the 15 curves by Faltings–Serre | one certificate per curve | Livné / Faltings–Serre; form-side Galois construction | residual identification, ramification and test-set sufficiency |
 | 3 | Drinfeld instances from finitely many places | per-curve certificates; Satake inputs | effective comparison, GOS; Drinfeld if used | §3.4 data and justified bound |

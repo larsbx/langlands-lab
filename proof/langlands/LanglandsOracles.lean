@@ -27,6 +27,15 @@ import LanglandsOracles.TraceQuotient
 import LanglandsOracles.TraceSaturationControls
 import LanglandsOracles.ProfiniteTrace
 import LanglandsOracles.ProfiniteTraceControls
+import LanglandsOracles.IntegralTraceTower
+import LanglandsOracles.ModularTraceTower
+import LanglandsOracles.IntegralTraceDescent
+import LanglandsOracles.IntegralTraceUniqueness
+import LanglandsOracles.IntegralReducible
+import LanglandsOracles.IntegralObstruction
+import LanglandsOracles.AdicCoefficientLimit
+import LanglandsOracles.IntegralTraceTowerControls
+import LanglandsOracles.AdicDescentControls
 import LanglandsOracles.ImageMod3
 import LanglandsOracles.Generation
 import LanglandsOracles.ImageMod2
