@@ -42,7 +42,7 @@ def test_lean_axiom_audit():
     assert r.returncode == 0, r.stdout + r.stderr
     assert "sorryAx" not in r.stdout and "ofReduceBool" not in r.stdout, r.stdout
     assert "Classical.choice" not in r.stdout, r.stdout
-    assert r.stdout.count("depends on axioms") + r.stdout.count("does not depend on any axioms") == 151
+    assert r.stdout.count("depends on axioms") + r.stdout.count("does not depend on any axioms") == 168
     # The complete trace theorem and every exceptional branch must be
     # present, not just an unchanged count of audited declarations.
     for name in (
@@ -61,5 +61,9 @@ def test_lean_axiom_audit():
         "excursion_compact_continuous", "Controls.infinite_periodic_instance",
         "Controls.single_trace_not_row", "Controls.compact_infinite_instance",
         "Controls.periodic_not_discrete",
+        "FiniteQuotientBasis.continuous_uniform_level", "finite_fiber_factor",
+        "descended_trace2", "pseudochar_profinite_factor", "pseudochar_profinite_continuous",
+        "excursion_profinite_continuous", "Controls.coarse_level_invalid",
+        "Controls.actual_level_required", "Controls.profinite_c4_instance",
     ):
         assert f"'Oracles.PseudocharRep.{name}'" in r.stdout
