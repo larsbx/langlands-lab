@@ -415,9 +415,10 @@ field property for every `IsPrime p` needs Bézout and is not proved here.)
 Ĝ = GL₂(𝔽_p), k = 𝔽_p of the mod-ℓ parameters of Branch 1.
 Axioms: propext, Quot.sound.
 
-IMPORTED (not formalised): the remaining step for non-abelian Ĝ, pseudocharacter ⇒ semisimple
-parameter (Taylor for GL₂, Lafforgue's Ĝ-pseudocharacters and geometric invariant theory in general),
-and the excursion relations for GL_n, n ≥ 3, where the identity is Procesi's for n×n matrices.
+The algebraic GL₂ trace reconstruction is now PROVED in the scopes in §§3.9b–c.
+IMPORTED (not formalised): general reductive-group pseudocharacter reconstruction,
+the GLₙ excursion relations in higher rank, and the geometric construction of
+continuous arithmetic excursion data.
 
 ### 3.6 GL₂-pseudocharacters (PROVED + KERNEL)
 `procesi_GL2_F2`, `procesi_GL2_F3`: Σ_{σ∈S₃} sgn(σ) T_σ(g₁,g₂,g₃) = 0 for T = trace on every
@@ -554,10 +555,84 @@ Python (`rouquier_representation`, `rouquier_data`): the same construction from 
 is a homomorphism with trace T on all of GL₂(𝔽₃) for tr, det·tr and the contragredient (conjugate to the
 search result of §3.9) and on all 480² pairs of GL₂(𝔽₅) for det(g)^k·tr(g), k = 0, …, 3; for tr + det − 1 on
 GL₂(𝔽₅), central with T(1) = 2 but not Procesi, every other hypothesis is met and ρ is not a homomorphism.
-Not established here: the reducible case (B ≡ 0), the case with no element of distinct eigenvalues in R
-(over a finite field one passes to 𝔽_{p²}; not formalized), characteristic 2, and uniqueness up to
-conjugacy in general (only the finite instance of §3.9 is checked); for ℓ-adic coefficients, continuity
-of ρ is not addressed.
+The split construction above is preserved over general rings with its stated unit
+hypotheses. The following completion is over fields.
+
+### 3.9c All finite-field reconstruction branches and base-field uniqueness (PROVED)
+
+**Statement.** In `FinitePseudochar.lean`, `pseudochar_finite_group_field` proves:
+let Γ be a finite group, k a finite field of odd characteristic, and T a
+rank-two trace pseudocharacter. There is a representation ρ over k with trace T,
+which is semisimple and unique among semisimple realizations up to conjugacy
+by an invertible matrix **over k**. This is not limited to prime fields or to
+absolutely irreducible realizations. In Lean the hypotheses are:
+
+- `Grp Γ`, `CommRing k`, `DecidableEq k`, `FieldLaw k` (1 ≠ 0 and inverses
+  of nonzero elements), `FiniteCarrier k` and `FiniteCarrier Γ` (duplicate-free
+  complete enumerations);
+- `Trace2 G T`: T(1)=2, centrality and the Frobenius–Procesi identity;
+- a half with half+half=1.
+
+`UniqueRealization` specifies the group law, identity, given trace and
+semisimplicity; any other semisimple realization has a simultaneous
+intertwiner with a two-sided inverse. `TraceRep.toGL2` packs the actual
+matrix inverses from the group inverse. In dimension two, the semisimplicity
+predicate is irreducibility (no triangular family in any invertible basis)
+or conjugacy to the sum of two characters.
+
+**Arbitrary source group boundary.** `pseudochar_finite_field_cases` proves
+the same statement for any Γ given `TraceBranchDecisions`: either the
+scaled discriminant vanishes everywhere or a counterexample, and either
+the trace pairing vanishes everywhere or a nonzero pairing witness in the
+chosen split or quadratic field. `pseudochar_finite_field` accepts a general
+`CaseSearch Γ`; finite enumeration proves the decisions, not an assumed
+classical choice principle. For an arbitrary infinite group without these
+decisions, this is not an unconditional constructive existential theorem.
+No continuity claim is made.
+
+**Proof ladder.** Put D(x)=(T(x)²−T(x²))/2 and χ(x)=T(x)/2. The scaled
+discriminant is χ(x)²−D(x).
+
+| Case | Construction and exact uniqueness endpoint |
+|---|---|
+| Split distinct roots, B nonzero | §3.9b produces ρ. `pseudochar_rep_unique` diagonalizes the splitting element using explicit invertible eigenvector columns, identifies a and B as matrix entries, and constructs a simultaneous conjugator. `split_nonzero_irreducible` rules out a triangular family. |
+| Split distinct roots, B identically zero | `entry_a_defect` and `entry_d_defect` make a and T−a characters. `pseudochar_rep_reducible` constructs their diagonal sum. `split_reducible_unique` rules out irreducibility and orders the two characters by the distinct roots. |
+| Nonsplit roots, B zero over k(θ) | `quadratic_reducible_descend`: the two characters are exchanged by θ↦−θ. They descend as multiplication on the two-dimensional k-space k(θ), not as two k-valued characters. |
+| Nonsplit roots, B nonzero over k(θ) | `nonzero_diag_pair` uses rank one and Hermitian symmetry to obtain u=B(x,x)≠0 in k. `finite_norm_surjective` gives a solution z with z·bar(z)=u, via two square sets each containing more than half the finite field. `quadratic_irreducible_descend` changes basis using z so the entries are conjugate-paired, then constructs the k-matrix of v↦a v+b bar(v). |
+| Repeated roots for every x | `trace_ch` derives the trace Cayley–Hamilton recurrence. `chi_mul_square` proves the multiplicative square identity; applying it also to x² and y and cancelling nonzero factors in odd characteristic eliminates the false sign. `repeated_character` and `pseudochar_rep_repeated` give χ⊕χ; `repeated_unique` uses the explicit Jordan-basis argument to rule out an irreducible realization. |
+
+`Quad.fieldLaw` constructs the quadratic field by coordinates with θ²=δ for
+a nonsquare δ; the norm is a²−δb². No imported finite-field norm theorem,
+Schur-index theorem, or descent theorem is used. `nonsplit_unique` handles
+**both** nonsplit branches: the zero-pairing case uses conjugate eigenvector
+columns to force both off-diagonal entries to vanish after scalar
+extension. `conjugacy_descends` takes an extension conjugator P=P₀+θP₁ and
+proves at least one of P₀, P₀+P₁, P₀−P₁ has nonzero determinant (the degree-two
+determinant cannot vanish at all three distinct points). All three are
+base intertwiners; the invertible one is a base conjugator.
+
+`excursion_finite_group_field` composes the new theorem with
+`gl2_ring_pseudocharacter` for arbitrary finite coefficient fields.
+
+**Controls and audit.** `PseudocharCompletionControls.lean` certifies
+split-zero C₂, split-nonzero D₈, nonsplit-zero C₄, nonsplit-nonzero Q₈,
+and repeated-root C₃ over 𝔽₃, and instantiates the whole theorem with
+non-prime coefficient field 𝔽₉. Its adversarial C₃ control proves the
+unipotent representation and scalar sum have the same trace but are not
+conjugate; the former is not semisimple. `tests/test_pseudochar_completion.py`
+independently computes actual finite matrix groups, norm images via
+Frobenius, explicit descended matrices, group laws and finite conjugacy;
+it exhausts all 5,760 invertible 2×2 matrices over 𝔽₉ for the three-point
+determinant property. These finite controls are COMPUTED, not the proof
+of the general theorem. The new endpoints are included in `Audit.lean`;
+the proof plane retains its propext / Quot.sound-only boundary.
+
+**Remaining boundaries.** Characteristic two, the general infinite-source
+constructive case-selection step without supplied decisions, ℓ-adic
+continuity, compatible inverse limits, and the geometric construction of
+excursion data are not established. The result is a formalization of
+known rank-two algebraic reconstruction, not new arithmetic Langlands
+reciprocity.
 
 ### 3.10 The image of ρ̄_ℓ forced from point counts alone (COMPUTED; `mod_ell_image.py`)
 For a good p, ρ̄_ℓ(Frob_p) has characteristic polynomial x² − a_p x + p mod ℓ, so the image is a
@@ -773,6 +848,7 @@ the COMPUTED, PROVED or IMPORTED status of a result in this dossier.
   - Satake for GL₂ (central character) and PGL_n / root-datum duality beyond SL₂.
   - Drinfeld modular forms ↔ Carlitz module (the Carlitz side stops at GL₁ CFT).
   - Rank-2 ℓ-adic local systems on ℙ¹ constructed directly, not only through elliptic curves.
-  - Excursion: pseudocharacter ⇒ parameter is PROVED in the split, absolutely irreducible case for every
-    group (§3.9b); open: the reducible case, extension of scalars when no element splits over the
-    coefficients, uniqueness up to conjugacy in general, and continuity for ℓ-adic coefficients.
+  - Excursion: §3.9c proves all rank-two finite-field branches and base conjugacy uniqueness
+    for finite Γ, and for any Γ with the named trace-case decisions. Remaining: discharging
+    those decisions for arbitrary infinite sources under the chosen constructive axioms,
+    continuity and compatible ℓ-adic reconstruction (LG-R11).
