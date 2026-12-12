@@ -25,6 +25,8 @@ import LanglandsOracles.PseudocharCompletionControls
 import LanglandsOracles.TraceSaturation
 import LanglandsOracles.TraceQuotient
 import LanglandsOracles.TraceSaturationControls
+import LanglandsOracles.ProfiniteTrace
+import LanglandsOracles.ProfiniteTraceControls
 import LanglandsOracles.ImageMod3
 import LanglandsOracles.Generation
 import LanglandsOracles.ImageMod2

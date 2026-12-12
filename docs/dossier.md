@@ -717,12 +717,70 @@ included in the propext / Quot.sound-only audit.
 finite generation nor compact coverage is assumed; double-negated
 realization and the quantitative bound are proved but constructive actual
 existence without supplied case decisions remains open under the chosen
-axioms. For profinite applications the compact and joint trace-local
-hypotheses must be instantiated from the actual topological source and
-continuous excursion datum, not inferred from finiteness of coefficients.
+axioms. For profinite applications §3.9e binds this result to the finite-quotient
+neighborhood basis. Actual source compactness and continuity of a genuine
+excursion datum must be supplied, not inferred from coefficient finiteness.
 Compatible reconstruction over ℓ-adic rings/fields, inverse limits and
 reduction compatibility, characteristic two, and the geometric origin of
 genuine excursion data remain separate obligations (LG-R11).
+
+### 3.9e Profinite finite-quotient neighborhood adapter (PROVED, 2026-12-12)
+
+**Theorem.** Let Γ have a compact topology with a directed basis of
+neighborhoods given by the fibers of surjective homomorphisms to finite
+groups Q_i. Let T be a rank-two trace pseudocharacter over an odd finite
+field, continuous into the discrete coefficient field. Then T factors
+through one finite quotient Q_i. There is a semisimple representation
+of Q_i with the descended trace; its pullback to Γ is a continuous
+semisimple realization of T, unique among semisimple realizations up
+to base-field conjugacy. These are `pseudochar_profinite_factor` and
+`pseudochar_profinite_continuous` in `ProfiniteTrace.lean`.
+
+**Exact interface.** `FiniteQuotientBasis` gives finite group carriers,
+decidable equality, surjective projections, a base index and a common
+refinement witness for any two indices. `CylinderOpen` means that
+each member of an open predicate admits a whole projection fiber
+inside the predicate. `Compact` is the finite-subcover property for
+these opens. `Continuous` requires pointwise constancy on a fiber,
+not a supplied uniform level. These are hypotheses appropriate to a
+profinite group and its continuous trace; the adapter does not prove
+compactness of Galois groups or arbitrary inverse limits, and does not
+require or assert Hausdorffness for all instances of the weaker interface.
+
+**Proof.** The neighborhood basis gives joint local constancy of
+the product trace directly from multiplicativity of the projections
+(`joint_trace_local`). Alternatively, compactness selects finitely
+many local cylinders on which T is constant. Finite directed refinement
+chooses one quotient that refines them all
+(`continuous_uniform_level`). Any two points with the same projection
+have the same trace. `finite_fiber_factor` selects actual preimages
+for the finite quotient carrier by finite induction inside an existential
+proposition. The resulting quotient function is independent of preimages
+and satisfies the trace identities by surjectivity
+(`descended_trace2`). Apply §3.9c on the quotient; surjective pullback
+preserves semisimplicity, and the quotient projection gives continuity
+of the matrices at one finite level. Uniqueness on the source comes
+from the finite-quotient theorem in §3.9d. The excursion composition is
+`excursion_profinite_continuous`.
+
+**Controls.** A two-level C₄→C₂ fixture in
+`ProfiniteTraceControls.lean` proves compactness from finite enumeration
+and pointwise trace continuity. The nonsplit trace distinguishes 0 and 2,
+which have the same C₂ image, so the coarser level is formally excluded.
+The full reconstruction theorem is instantiated on C₄, a finite compact
+Hausdorff profinite group. Independent Python controls enumerate the
+fibers and verify that the coarse projection cannot support the trace
+or a realization; the fine projection can. These are controls, not a
+proof of general compactness. No additional axiom beyond propext /
+Quot.sound is used.
+
+**Remaining LG-R11 obligations.** Binding a concrete Galois group and its
+excursion trace to the supplied topological data remains external.
+Higher powers ℓⁿ are not fields: the finite-field theorem cannot be
+applied levelwise to them. Need compatible integral reconstruction over
+local rings, reduction-compatible choices and an inverse-limit
+representation, and ultimately the desired ℓ-adic coefficient setting.
+
 
 
 ### 3.10 The image of ρ̄_ℓ forced from point counts alone (COMPUTED; `mod_ell_image.py`)
@@ -944,3 +1002,5 @@ the COMPUTED, PROVED or IMPORTED status of a result in this dossier.
     hypotheses, including local constancy of the realization. For arbitrary abstract
     groups without coverage, constructive existence remains open. Instantiate the actual
     profinite topology and develop compatible ℓ-adic reconstruction (LG-R11).
+    §3.9e supplies the finite-quotient neighborhood adapter; the concrete
+    compactness and continuous trace inputs remain hypotheses.
