@@ -17,6 +17,12 @@ def valuation(a, p, k):
 
 
 def test_unramified_norm_image():
+    """Compute norm images mod 3^k for 1 <= k <= 4 versus even valuations.
+
+    Bounded control for the open valuation classification; mod-9 and mod-27
+    checks instantiate NonunitControls.mod9_norm_excludes_three and
+    NonunitControls.mod27_nonunit_nine, not a general adic theorem.
+    """
     for k in range(1, 5):
         m = 3**k
         image = {norm(a, b, m) for a, b in product(range(m), repeat=2)}
@@ -33,6 +39,12 @@ def matmul(x, y, m):
 
 
 def test_companion_necessity_exhaustive():
+    """Compute literal traceless orthogonal matrices and compare -det to norms.
+
+    Exact finite instances of companion_trace_norm_necessary and
+    companion_norm_necessary in the fixed companion basis, including the
+    anticommutation and square equations, modulo 3, 9 and 27.
+    """
     for m in (3, 9, 27):
         x = (0, 2, 1, 0)
         outputs = set()
@@ -49,6 +61,12 @@ def test_companion_necessity_exhaustive():
 
 
 def test_nonunit_positive_and_bad_weight():
+    """Compute anchor products and the unit inverse for the z=3 norm witness.
+
+    Finite anchor instances of weighted_norm_realization and the mod-27
+    NonunitControls.mod27_realization fixture; the same matrices fail the
+    weight-3 square equation. This is not a general nonexistence search.
+    """
     for m in (9,27,81):
         # A concrete weighted unit h=1+j with weight 9 and its inverse.
         x = (0,2,1,0)
