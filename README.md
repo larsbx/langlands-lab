@@ -101,7 +101,11 @@ trust, plus a growing formal account of the steps that connect the two sides.
   quotient give locally constant semisimple realizations for compact sources with jointly
   locally constant trace. The profinite finite-quotient basis adapter proves that a
   continuous trace factors through one actual finite quotient and reconstructs there.
-  See dossier §§3.9c–e for the exact theorems, proof and controls.
+  The integral tower extends the split and nonsplit unit-pairing cases to
+  the actual ℓ-adic inverse-limit integer ring, with reduction compatibility
+  and integral conjugacy. Exact zero-pairing cases also lift; an explicit
+  compatible residually reducible trace tower refutes unrestricted integral
+  realization. See dossier §§3.9c–f for exact theorems, boundaries and controls.
 - **Galois images certified from point counts.** For the lab's 15 elliptic curves of prime
   conductor at most 101 (Cremona's 11a1 to 101a1), the Lean kernel certifies that the mod-ℓ
   Galois image is the whole of GL₂(𝔽_ℓ) for every prime ℓ from 7 to 31, and for ℓ = 5 on 14 of

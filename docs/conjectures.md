@@ -176,7 +176,7 @@ complete a local formalization of a known theorem, not a general conjecture in t
 | LG-R08 | Explore higher-rank finite excursion and Satake models relevant to the new Arthur-filtration questions. | Define the dual group and exact coefficient ring, invariant/evaluation identities and negative controls; isolate any nilpotent-orbit/parameter enhancement assumption. Finite analogues cannot establish the geometric existence or full automorphic decomposition. | LG-A05–A07, LG-F01–F04. |
 | LG-R09 | Quantify what the Branch 2 Frobenius-trace floor can hide, and characterize the relation of finite supersingular graphs to expanding families. | State a finite algebraic inequality/comparison and exact spectral certificates; do not infer analytic Selberg bounds from finite graphs. | LG-A07, LG-A13; dossier §2.6 and next steps. |
 | LG-R10 | Construct directly specified rank-two local systems over the function field and investigate Drinfeld modular forms beyond the rank-one Carlitz model. | Specify the local system, ramification and coefficients, derive exact Frobenius data independently, and distinguish the rank-one carrier from higher-rank constructions. | LG-A04–A05, LG-G02; dossier Branch 3 next steps. |
-| LG-R11 | Extend the finite-coefficient excursion chain to an appropriate ℓ-adic coefficient/topological setting. | Finite-field profinite continuity and factorization through one actual finite quotient are PROVED by `pseudochar_profinite_factor` for a compact directed finite-quotient basis and pointwise continuous trace. Supply concrete Galois compactness and trace continuity; prove integral ℓ-adic coefficient and descent hypotheses, reduction compatibility and inverse limits. The geometric origin of genuine excursion data (shtukas) is an independent imported construction, not a property of arbitrary finite inputs. | LG-A05, LG-L02; dossier §§3.9c–e. |
+| LG-R11 | Extend the finite-coefficient excursion chain to an appropriate ℓ-adic coefficient/topological setting. | **PROVED in scope (2026-12-12):** finite-field profinite factorization; split and nonsplit residual unit-pairing lifting, integral uniqueness, actual inverse-limit ring and coordinatewise continuity; both exactly zero-pairing branches and supplied compatible character sums. **REFUTED:** unrestricted residually reducible integral lifting by `AdicCounterexample.no_adic_integral_realization`, an actual compatible trace tower. Remaining: characterize admissible nonunit-pairing traces/lattices, explicit fraction-field and concrete Galois/continuity adapters. Geometric origin of excursion data remains imported. | LG-A05, LG-L02; dossier §§3.9c–f. |
 
 **Research priority.** LG-R01 is closed in the finitely generated and explicit
 compact locally constant scopes; unrestricted abstract sources remain conditional
@@ -185,8 +185,9 @@ closure. LG-R03–R05 turn existing independent arithmetic into justified
 instance certificates. LG-R06 is parallel rank-one formalization. LG-R07
 requires a new automorphic oracle; LG-R08–R10 are exploratory, dependent on
 precise source hypotheses and new invariant theory or arithmetic constructions.
-LG-R11 follows the finite-field reconstruction and requires a new topological
-proof layer. Neither the latest
+LG-R11 now contains integral inverse-limit reconstruction and a proved
+obstruction to unrestricted lifting; its remaining admissibility,
+fraction-field and concrete topological inputs are separate. Neither the latest
 literature nor a bigger computation changes the current Lean claim state.
 
 ## Maintenance rule
