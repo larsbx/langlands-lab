@@ -96,7 +96,10 @@ trust, plus a growing formal account of the steps that connect the two sides.
   realizations, for any finite group and odd finite coefficient field.
   `pseudochar_finite_field_cases` covers arbitrary source groups with explicit
   zero/nonzero branch decisions; `excursion_finite_group_field` composes the result.
-  See dossier §3.9c for the exact theorem, proof and controls.
+  Best–Peres-inspired finite trace-row saturation extends this to finitely generated
+  groups, including infinite groups, and two compactness passes plus the literal trace-row
+  quotient give locally constant semisimple realizations for compact sources with jointly
+  locally constant trace. See dossier §§3.9c–d for the exact theorems, proof and controls.
 - **Galois images certified from point counts.** For the lab's 15 elliptic curves of prime
   conductor at most 101 (Cremona's 11a1 to 101a1), the Lean kernel certifies that the mod-ℓ
   Galois image is the whole of GL₂(𝔽_ℓ) for every prime ℓ from 7 to 31, and for ℓ = 5 on 14 of
