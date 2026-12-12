@@ -38,7 +38,9 @@ exists today.
   The finite-field completion covers all five branches and semisimple
   conjugacy uniqueness for finite groups (`pseudochar_finite_group_field`), with explicit
   case decisions for arbitrary source groups (`pseudochar_finite_field_cases`).
-  `excursion_finite_group_field` composes the complete result.
+  `excursion_finite_group_field` composes the finite-source result.
+  `pseudochar_finitely_generated_field` and `pseudochar_compact_continuous`
+  extend it to finitely generated and explicitly compact, trace-locally-constant sources.
   Satake for PGL₂ holds for every q, from two inputs computed on the tree.
 - **Certified in the kernel.** The mod-ℓ Galois images of the lab's 15 elliptic curves (Cremona's
   11a1 to 101a1): S₃ or C₂ for ℓ = 2, full GL₂(𝔽_ℓ) for every prime ℓ from 7 to 31, and for ℓ = 5
@@ -50,11 +52,13 @@ exists today.
 ## Stage 1: GL₂ reconstruction with finite coefficients (PROVED in stated scope)
 
 **Theorem.** Over an arbitrary finite field of odd characteristic, every
-rank-two trace pseudocharacter on a finite group has a semisimple GL₂
+rank-two trace pseudocharacter on a finitely generated group has a semisimple GL₂
 realization, unique up to simultaneous base-field conjugacy.
-`pseudochar_finite_group_field` proves this in core Lean; `pseudochar_finite_field_cases`
-proves the corresponding theorem for arbitrary groups with explicit trace-case decisions.
-See [dossier §3.9c](dossier.md) for exact hypotheses, proof ladder and controls.
+`pseudochar_finitely_generated_field` proves this in core Lean; the finite-source
+theorem is preserved, and `pseudochar_compact_continuous` proves the corresponding
+locally constant realization under explicit compactness and product-neighborhood
+hypotheses, without finite generation. `pseudochar_finite_field_cases` applies to
+arbitrary groups with explicit trace-case decisions. See [dossier §§3.9c–d](dossier.md).
 
 | Substage | Status and Lean endpoint |
 |---|---|
@@ -62,15 +66,17 @@ See [dossier §3.9c](dossier.md) for exact hypotheses, proof ladder and controls
 | 1.2 | PROVED — split zero pairing: `pseudochar_rep_reducible`, `split_reducible_unique`. |
 | 1.3 | PROVED — nonsplit quadratic reconstruction: `Quad.fieldLaw`, `finite_norm_surjective`, `quadratic_reducible_descend`, `quadratic_irreducible_descend`, `nonsplit_unique`, `conjugacy_descends`. |
 | 1.4 | PROVED — repeated roots and uniqueness: `repeated_character`, `repeated_unique`. |
-| Composition | PROVED — `excursion_finite_group_field` for any finite coefficient field. |
+| 1.5 | PROVED — positive row-separation bound, finite generator saturation and finite probe completeness; `pseudochar_finitely_generated_field`. |
+| 1.6 | PROVED — two compactness passes and the trace-row group quotient; `pseudochar_compact_continuous` (explicit topology hypotheses). |
+| Composition | PROVED — `excursion_finite_group_field`, `excursion_finitely_generated_field`, `excursion_compact_continuous`. |
 
-Finite enumerations discharge the zero/nonzero branch choices. For an arbitrary
-infinite source group, the new theorem requires `TraceBranchDecisions`; do not
-implicitly assume a decidable existential over that group or import classical
-choice. This is the remaining constructive generality gap. Characteristic two
-is excluded. The construction of excursion data from shtukas remains IMPORTED,
-and continuity plus compatibility across ℓ-adic levels are separate LG-R11
-obligations.
+Finite coverage discharges the branch choices. Without finite generation,
+compact coverage or supplied trace-case decisions, general constructive
+existence is still open; only the double-negated existence and stable
+row-separation bound hold unconditionally. Characteristic two is excluded.
+The geometric construction of excursion data remains IMPORTED. The finite-field
+local constancy theorem still requires an adapter to actual profinite
+topology; compatibility across ℓ-adic levels is a separate LG-R11 obligation.
 
 ## Stage 2: prove modularity of specific curves by the Faltings–Serre method
 
@@ -187,7 +193,7 @@ L-functions, and zero statistics. The lab works in exact arithmetic without anal
 | stage | deliverable | becomes PROVED or KERNEL | stays IMPORTED | prerequisite |
 |---|---|---|---|---|
 | 1.1–1.2 | **DONE** split uniqueness and reducible case | `pseudochar_rep_unique`, `pseudochar_rep_reducible`, `split_reducible_unique` | none | split roots and field/half laws |
-| 1.3–1.4 | **DONE in scope** finite groups/fields; arbitrary source with explicit decisions | `pseudochar_finite_group_field`, `pseudochar_finite_field_cases`; base-field uniqueness | no algebraic reconstruction/descent theorem imported | finite field carrier, odd characteristic, source enumeration or case decisions |
+| 1.3–1.6 | **DONE in scope** finite fields and finitely generated or compact locally constant sources; arbitrary source with explicit decisions | `pseudochar_finitely_generated_field`, `pseudochar_compact_continuous`; base-field uniqueness | no algebraic reconstruction/descent theorem imported | finite field carrier, odd characteristic, generation/compact coverage or case decisions |
 | 4.1 | Sturm congruences | per-pair congruence certificates | Sturm's theorem | modular-symbol coefficients |
 | 2.1–2.4 | modularity of the 15 curves by Faltings–Serre | one certificate per curve | Livné / Faltings–Serre; form-side Galois construction | residual identification, ramification and test-set sufficiency |
 | 3 | Drinfeld instances from finitely many places | per-curve certificates; Satake inputs | effective comparison, GOS; Drinfeld if used | §3.4 data and justified bound |

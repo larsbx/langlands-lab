@@ -588,7 +588,7 @@ chosen split or quadratic field. `pseudochar_finite_field` accepts a general
 `CaseSearch Γ`; finite enumeration proves the decisions, not an assumed
 classical choice principle. For an arbitrary infinite group without these
 decisions, this is not an unconditional constructive existential theorem.
-No continuity claim is made.
+No continuity claim is made by this theorem; §3.9d treats compact sources separately.
 
 **Proof ladder.** Put D(x)=(T(x)²−T(x²))/2 and χ(x)=T(x)/2. The scaled
 discriminant is χ(x)²−D(x).
@@ -627,12 +627,103 @@ determinant property. These finite controls are COMPUTED, not the proof
 of the general theorem. The new endpoints are included in `Audit.lean`;
 the proof plane retains its propext / Quot.sound-only boundary.
 
-**Remaining boundaries.** Characteristic two, the general infinite-source
-constructive case-selection step without supplied decisions, ℓ-adic
-continuity, compatible inverse limits, and the geometric construction of
-excursion data are not established. The result is a formalization of
-known rank-two algebraic reconstruction, not new arithmetic Langlands
-reciprocity.
+**Remaining boundaries of this theorem.** The finite-generation and compact
+source gap is addressed in §3.9d. Characteristic two, compatible inverse
+limits, and the geometric construction of excursion data remain outside
+the proved scope. This is formalization of rank-two algebraic reconstruction,
+not new arithmetic Langlands reciprocity.
+
+### 3.9d Maximal trace-row saturation and compact-source continuation (PROVED, 2026-12-12)
+
+**Theorem.** Under the same odd finite-field hypotheses as §3.9c,
+`pseudochar_finitely_generated_field` removes the finite-source and case-search
+hypotheses for every group with a finite list of generators (with inverses
+included) and a word-expression witness for every element.
+`pseudochar_of_trace_row_cover` applies to an arbitrary group with a finite
+cover by actual source representatives of its contextual trace rows.
+`pseudochar_compact_continuous` supplies a locally constant semisimple realization
+and base-field conjugacy uniqueness for a compact source with jointly locally
+constant trace of the product. The excursion compositions are
+`excursion_finitely_generated_field` and `excursion_compact_continuous`.
+
+**Strategy and scope of the analogy.** In Best–Peres,
+[*The Pisot substitution conjecture via edit exponents*](https://hexagonmath.org/2612.00557v1)
+(v1; see the [source audit](https://github.com/larsbx/pisot-substitution-conjecture-research/blob/main/docs/best-peres-2026-12-11-audit.md)),
+a maximal disjoint family and local matching yield a quantitative disagreement
+bound. Here the literal objects are rows R_g(z)=T(gz). The obstruction is
+positive separation of a pair by an actual context z. The analogous
+bounded-growth argument is discrete: every unmatched generator extension
+adds an actual row and consumes one unit of the separation budget. No
+substitution-specific edit exponent, geometric coincidence result, or PSC
+theorem enters the dependencies. In particular this is not an assertion
+that either problem has become the other.
+
+**Proof ladder.** Write q for the size of the finite coefficient field.
+
+1. Pointwise decidability makes every required zero/nonzero case split
+   double-negation valid. `pseudochar_no_refutation` yields only
+   double-negated unique realization on an unrestricted source. It does
+   **not** extract a representation or a global decision from that statement.
+2. In a hypothetical realization, equal matrices imply equal trace rows.
+   A pairwise positively separated source list therefore maps injectively
+   into a list of q⁴ matrices. The length inequality is stable under double
+   negation, so `trace_row_family_bound` proves it unconditionally.
+3. `bounded_generator_saturation` starts at the identity and scans the
+   finite generator–representative pairs. Either all local moves match or
+   one genuine new representative is appended. A closed family covers all
+   words by induction. Applied to a hypothetical realization, all matrix
+   images have representatives in the literal word ball of radius q⁴.
+4. `finite_probes_complete`: equality on that ball implies equality at
+   every right context. A concrete counterexample would contradict any
+   realization, hence contradict step 1. This uses only a stable equality,
+   not elimination of double-negated existence. Finite probes now give
+   witnessed separation; repeat the saturation argument on actual trace
+   rows to produce a finite row cover. The bound is loose and the literal
+   word ball may be exponentially large; no efficient runtime is claimed.
+5. Row equality is a two-sided congruence by centrality. Discriminants and
+   both base and quadratic pairings transport along it. Finite scans of
+   representatives decide the five reconstruction branches of §3.9c.
+   A supplied finite-quotient factorization also gives a row cover.
+6. For a compact source, `CompactOpen` is an explicit interface for open
+   predicates (whole space, finite intersections and finite subcovers);
+   `JointTraceLocal` supplies product neighborhoods U of x, V of z on
+   which T(ab)=T(xz). With x fixed, a finite subcover in z and intersection
+   of the associated U's produce an open neighborhood where all right
+   contexts agree (`uniform_row_neighborhood`). A second finite subcover
+   in x gives actual representatives (`compact_trace_row_cover`).
+7. `TraceQuotient.lean` forms the group quotient by row equality using
+   `Quot.sound`; the trace descends. Reconstruction there and surjective
+   pullback preserve semisimplicity (`semisimple_pullback`). Base-field
+   uniqueness on the source follows from §3.9c. Since the chosen
+   realization is constant on rows, the uniform row neighborhoods prove
+   local constancy into the discrete matrix target. This is the exact
+   finite-coefficient continuity statement under the stated compactness
+   and product-local-constancy hypotheses.
+
+**Controls and audit.** `TraceSaturationControls.lean` instantiates the
+finitely generated theorem on the actual infinite type Int with the
+nonsplit periodic trace modulo four. Its compact-source control uses the
+non-discrete pullback topology from C₄, with an explicit finite-subcover
+proof; it is not the profinite topology of Int. Equal single traces with
+different contextual rows, repeated rows, and failure of singleton openness
+are also proved. The independent Python controls in
+`tests/test_trace_saturation.py` check finite matrix images, actual
+generator saturation, context congruence, periodic neighborhoods, false
+single-trace compression and the unipotent same-row distinction. They
+instantiate, not replace, the general Lean proofs. All endpoints are
+included in the propext / Quot.sound-only audit.
+
+**Remaining boundaries.** For wholly unrestricted abstract groups, neither
+finite generation nor compact coverage is assumed; double-negated
+realization and the quantitative bound are proved but constructive actual
+existence without supplied case decisions remains open under the chosen
+axioms. For profinite applications the compact and joint trace-local
+hypotheses must be instantiated from the actual topological source and
+continuous excursion datum, not inferred from finiteness of coefficients.
+Compatible reconstruction over ℓ-adic rings/fields, inverse limits and
+reduction compatibility, characteristic two, and the geometric origin of
+genuine excursion data remain separate obligations (LG-R11).
+
 
 ### 3.10 The image of ρ̄_ℓ forced from point counts alone (COMPUTED; `mod_ell_image.py`)
 For a good p, ρ̄_ℓ(Frob_p) has characteristic polynomial x² − a_p x + p mod ℓ, so the image is a
@@ -848,7 +939,8 @@ the COMPUTED, PROVED or IMPORTED status of a result in this dossier.
   - Satake for GL₂ (central character) and PGL_n / root-datum duality beyond SL₂.
   - Drinfeld modular forms ↔ Carlitz module (the Carlitz side stops at GL₁ CFT).
   - Rank-2 ℓ-adic local systems on ℙ¹ constructed directly, not only through elliptic curves.
-  - Excursion: §3.9c proves all rank-two finite-field branches and base conjugacy uniqueness
-    for finite Γ, and for any Γ with the named trace-case decisions. Remaining: discharging
-    those decisions for arbitrary infinite sources under the chosen constructive axioms,
-    continuity and compatible ℓ-adic reconstruction (LG-R11).
+  - Excursion: §§3.9c–d prove finite-field reconstruction and base conjugacy uniqueness
+    for finitely generated sources and compact sources under explicit joint trace-local
+    hypotheses, including local constancy of the realization. For arbitrary abstract
+    groups without coverage, constructive existence remains open. Instantiate the actual
+    profinite topology and develop compatible ℓ-adic reconstruction (LG-R11).
