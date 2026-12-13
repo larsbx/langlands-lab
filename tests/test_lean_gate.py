@@ -42,7 +42,7 @@ def test_lean_axiom_audit():
     assert r.returncode == 0, r.stdout + r.stderr
     assert "sorryAx" not in r.stdout and "ofReduceBool" not in r.stdout, r.stdout
     assert "Classical.choice" not in r.stdout, r.stdout
-    assert r.stdout.count("depends on axioms") + r.stdout.count("does not depend on any axioms") == 445
+    assert r.stdout.count("depends on axioms") + r.stdout.count("does not depend on any axioms") == 485
     # The complete trace theorem and every exceptional branch must be
     # present, not just an unchanged count of audited declarations.
     for name in (
@@ -80,5 +80,15 @@ def test_lean_axiom_audit():
         "weighted_square_scaled_realization", "weighted_adic_norm_realization",
         "primitive_norm_residue", "scaled_norm_lift",
         "NonunitControls.mod9_norm_excludes_three", "NonunitControls.mod27_realization",
+        "div_mod_product_pos", "stripUniformizer", "strip_mul_uniformizer",
+        "strip_uniformizer_mul", "witnessed_uniformizer_factor", "witnessed_uniformizer_first",
+        "witnessed_uniformizer_unique", "witnessed_pair_factor",
+        "unitInverseSequence", "unitNormSequence", "unitNormSequence_compat",
+        "adic_residue_unit", "adic_unit_norm", "adic_primitive_norm_residue",
+        "witnessed_norm_factor", "witnessed_adic_norm_iff", "adic_norm_valuation_iff",
+        "adic_norm_zero_or_even", "adic_even_weight_realization",
+        "adic_companion_weight_even", "adic_norm_weighted_limit_realization",
+        "AdicValuationControls.odd_weight_no_norm",
+        "AdicValuationControls.nonunit_weight_realization",
     ):
         assert f"'Oracles.PseudocharRep.{name}'" in r.stdout
