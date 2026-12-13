@@ -904,13 +904,79 @@ obstruction. These bounded checks are COMPUTED; the stated general
 theorems are PROVED. The proof and controls are in `Audit.lean`,
 with no axiom beyond propext / Quot.sound.
 
+**Nonunit weighted-pairing criteria (PROVED in stated scopes, `NonunitPairing.lean`).**
+Over a commutative ring R, put E = R[θ]/(θ²−δ), with conjugation
+bar and norm N(x+yθ) = x²−δy². For the group of two-sided units of
+weighted form [[a,b],[p·bar(b),bar(a)]] (with inverse also of weighted
+form), a supplied z ∈ E with N(z)=p gives a base-ring trace
+realization by the action v ↦ a·v + b·z·bar(v). The multiplication
+identity and trace preservation are proved by
+`weighted_descend_mul` and `weighted_norm_realization`. Neither z
+nor p is required to be invertible. The case of zero weight is included
+when a norm witness is supplied; the result applies to this specified
+weighted group, not to arbitrary pseudocharacters.
+
+There is a complementary necessary condition in a fixed companion
+basis. For X = [[0,δ],[1,0]] and a base matrix Y, the hypotheses
+tr(Y)=tr(XY)=0 and det(Y)=−p force Y=[[x,−δy],[y,−x]], so p=N(x+yθ)
+(`companion_trace_norm_necessary`). Alternatively XY=−YX and
+Y²=pI suffice (`companion_norm_necessary`). The theorem does not
+assert that an arbitrary nonunit trace has such a companion anchor.
+
+The identity N(rw)=r²N(w) gives the square-scaled realization
+(`scaled_norm`, `weighted_square_scaled_realization`).
+With a coefficient map to a field S, nonsquare residual parameter,
+and a nonzero residual quadratic element, the residual norm is
+nonzero (`primitive_norm_residue`). The square-zero Newton lift of
+the unit part followed by scalar scaling is proved in
+`scaled_norm_lift`, with its supplied half, compatible norm and
+residual inverse hypotheses. For a square-zero tower with compatible
+parameters δ_n,p_n and a supplied family z_n of norm witnesses
+satisfying N(z_n)=p_n and quadratic reduction compatibility,
+`weighted_descend_map` and `weighted_adic_norm_realization` give
+literal compatible base matrices and a trace representation on the
+coherent weighted-unit group over the coefficient inverse limit.
+The existence of such a coherent witness family is a hypothesis.
+
+**Nonunit controls (COMPUTED, with separately PROVED Lean fixtures).**
+`tests/test_nonunit_pairing.py` uses independent exact integer
+arithmetic, not evaluation of Lean terms:
+
+- `test_unramified_norm_image` enumerates the norm image for δ=2
+  modulo 3, 9, 27 and 81, comparing it with zero and nonzero
+  residues of even valuation. The mod-9 exclusion of 3 and mod-27
+  norm witness N(3)=9 match the Lean fixtures
+  `NonunitControls.mod9_norm_excludes_three` and
+  `NonunitControls.mod27_nonunit_nine`. This is bounded evidence,
+  not a proof of the full valuation classification.
+- `test_companion_necessity_exhaustive` enumerates all base 2×2
+  matrices modulo 3, 9 and 27, filters the traceless orthogonal
+  anchors, and compares their negative determinants with the norm
+  image; it also checks anticommutation and the square identity.
+  This instantiates both companion necessity theorems in the fixed
+  companion basis.
+- `test_nonunit_positive_and_bad_weight` checks concrete matrices
+  for weight 9 modulo 9, 27 and 81, including the unit inverse,
+  anticommutation and square identities, and rejects weight 3 for
+  those same square identities. This instantiates the explicit
+  norm-witness realization on the indicated anchors and matches
+  the mod-27 positive fixture `NonunitControls.mod27_realization`;
+  it is not a search over all group representations.
+
+The Lean fixtures also prove exclusion of valuation one modulo 27
+(`NonunitControls.mod27_norm_excludes_valuation_one`), and all 15
+new declarations and controls are included in `Audit.lean`.
+
 **Remaining LG-R11 boundaries.** The split and nonsplit unit-pairing
 integral reconstruction/uniqueness, coordinatewise continuity and
 inverse-limit coefficient ring are now PROVED in their explicit
 hypotheses. The unrestricted residually reducible claim is REFUTED,
-not a backlog obligation. Remaining research is to characterize
-which nonunit-pairing or repeated-root traces admit a base-ring or
-base-field realization (and which integral lattices are conjugate),
+not a backlog obligation. Remaining research is to prove uniformizer factorization and
+construct coherent unit-norm witnesses over the literal adic ring,
+then to characterize which arbitrary nonunit-pairing or repeated-root
+traces admit a base-ring or base-field realization (including a
+general companion/weighted-algebra adapter and integral lattice
+conjugacy),
 to instantiate concrete Galois/continuous excursion input, and to
 bind the inverse-limit integer ring to an explicit fraction-field
 construction/valuation when needed. The geometric origin of genuine

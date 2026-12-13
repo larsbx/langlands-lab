@@ -229,3 +229,21 @@ The lab has not audited the new manuscripts or adopted them as imported theorems
 - Instance proofs name the exact object. None is described as proving "the conjecture".
 - The axiom audit still allows only `propext` and `Quot.sound`, and the Lean gate still fails,
   never skips.
+
+### LG-R11 follow-up: nonunit weighted pairings
+
+The weighted quadratic algebra now has an integral realization whenever
+the weight is a witnessed quadratic norm, even when the witness is a
+nonunit. The construction is `v ↦ av + bz·bar(v)`, with
+(N(z)=p); it never divides by the pairing. A coherent norm witness
+gives a realization over the literal coefficient inverse limit.
+In a fixed companion basis the traceless orthogonal anchor forces a
+norm witness (hence the mod-9 obstruction is retained).
+For a supplied scalar factorization (z=r w) with primitive residual
+factor in a nonsplit quadratic field, (N(z)=r^2 N(w)) and the latter
+norm has nonzero residue. The existing Newton correction lifts the
+unit part before scaling. These are proved criteria, not a complete
+classification of arbitrary nonunit trace pseudocharacters.
+The uniformizer factorization and general companion/lattice adapter
+remain separate obligations. Finite controls over powers of 3 do not
+replace that adapter.

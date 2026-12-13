@@ -33,6 +33,7 @@ import LanglandsOracles.IntegralTraceDescent
 import LanglandsOracles.IntegralTraceUniqueness
 import LanglandsOracles.IntegralReducible
 import LanglandsOracles.IntegralObstruction
+import LanglandsOracles.NonunitPairing
 import LanglandsOracles.AdicCoefficientLimit
 import LanglandsOracles.IntegralTraceTowerControls
 import LanglandsOracles.AdicDescentControls
