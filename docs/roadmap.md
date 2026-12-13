@@ -244,6 +244,20 @@ factor in a nonsplit quadratic field, (N(z)=r^2 N(w)) and the latter
 norm has nonzero residue. The existing Newton correction lifts the
 unit part before scaling. These are proved criteria, not a complete
 classification of arbitrary nonunit trace pseudocharacters.
-The uniformizer factorization and general companion/lattice adapter
-remain separate obligations. Finite controls over powers of 3 do not
-replace that adapter.
+The literal adic uniformizer factorization is now proved from a
+supplied finite nonzero coordinate (`witnessed_uniformizer_factor`);
+its exponent is the unique first nonzero coordinate. A nonzero
+residual scalar has an actual inverse, and finite-field norm
+surjectivity plus recursive Newton lifting gives coherent norm
+witnesses for every such scalar. The nonsplit norm-image criterion
+`adic_norm_valuation_iff` says exactly that the witnessed nonzero
+weight exponent is even; zero is also a norm. A zero/nonzero-coordinate
+decision remains explicit, and the residual field, nonsquare and
+half hypotheses are retained. The direct weighted realization and
+companion-anchor obstruction compose with this criterion.
+
+Next prove the general simple-root companion-basis and weighted-algebra
+adapter for integral trace data. Then treat split nonunit and repeated-root
+branches, integral lattice conjugacy and the fraction-field and concrete
+Galois/continuity adapters. The norm-image theorem does not itself
+prove a general integral pseudocharacter realization.
