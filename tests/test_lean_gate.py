@@ -42,7 +42,7 @@ def test_lean_axiom_audit():
     assert r.returncode == 0, r.stdout + r.stderr
     assert "sorryAx" not in r.stdout and "ofReduceBool" not in r.stdout, r.stdout
     assert "Classical.choice" not in r.stdout, r.stdout
-    assert r.stdout.count("depends on axioms") + r.stdout.count("does not depend on any axioms") == 430
+    assert r.stdout.count("depends on axioms") + r.stdout.count("does not depend on any axioms") == 446
     # The complete trace theorem and every exceptional branch must be
     # present, not just an unchanged count of audited declarations.
     for name in (
@@ -78,3 +78,6 @@ def test_lean_axiom_audit():
         "Controls.split_zero_integral_control", "Controls.nonsplit_zero_integral_control",
     ):
         assert f"'Oracles.PseudocharRep.{name}'" in r.stdout
+
+    for name in ["down_up_backtrack","noTurn_admissible","height_formula","downWalks_length","turnWalks_length","profile_eq_sat","spherical_hecke","spherical_hecke_one","turnCount_weyl","turnCount_hecke","turnCount_hecke_one","turnCount_eq_sphere","polynomial_hecke","countAt_constant","hecke_positive_distance","hecke_zero_distance"]:
+        assert f"'Oracles.Satake.Tree.{name}'" in r.stdout
