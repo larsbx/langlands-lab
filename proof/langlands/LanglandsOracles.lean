@@ -44,4 +44,5 @@ import LanglandsOracles.CertTypes
 import LanglandsOracles.ImageModL
 import LanglandsOracles.ModLImages
 import LanglandsOracles.Satake
+import LanglandsOracles.SatakeTree
 import LanglandsOracles.BiextensionSign
