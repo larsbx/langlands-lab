@@ -967,16 +967,80 @@ The Lean fixtures also prove exclusion of valuation one modulo 27
 (`NonunitControls.mod27_norm_excludes_valuation_one`), and all 15
 new declarations and controls are included in `Audit.lean`.
 
+**Literal adic norm valuation (PROVED in stated scopes,
+`AdicNormValuation.lean`).** Let Z denote the repository's actual inverse
+limit of the rings Fin(ℓ^(n+1)), ℓ>0, and π the coherent natural scalar ℓ.
+A finite nonzero coordinate at level n is positive evidence that a is
+nonzero. For such a, `witnessed_uniformizer_factor` proves
+a=π^k u for k≤n and u with nonzero residue. Its exponent is unique
+(`witnessed_uniformizer_unique`), is the first nonzero coordinate
+(`witnessed_uniformizer_first`), and the residue field hypothesis
+makes u an actual scalar unit (`adic_residue_unit`). The quotient
+uses the integer representative at level n+1 divided by ℓ, not the
+representative at level n. The proof of `div_mod_product_pos` uses
+positive divisors and avoids the classical axiom of the more general
+core-library interchange lemma. Literal division is compatible;
+`strip_uniformizer_mul` also proves uniformizer cancellation in the
+inverse limit. No finite quotient is presumed to be a domain.
+
+For E=Z[θ]/(θ²−δ), supply the residual field law, an exhaustive
+finite residue carrier, a nonsquare residual δ, and a residual half
+(2 invertible). Then each scalar u with nonzero residue has a norm
+witness (`adic_unit_norm`). A finite-field norm witness and the inverse
+of the residue suffice: `unitInverseSequence` and `unitNormSequence`
+recursively lift both, with literal compatibility, by the square-zero
+Newton correction. Their coordinate sequences assemble a quadratic
+element of the actual ring. A nonzero residual quadratic element has
+nonzero residual norm (`adic_primitive_norm_residue`). Simultaneous
+factorization of both coordinates (`witnessed_pair_factor`) therefore
+gives N(z)=π^(2k)u with primitive u whenever a finite coordinate of
+N(z) is nonzero (`witnessed_norm_factor`).
+
+Consequently `adic_norm_valuation_iff` proves, for p=π^k u with
+nonzero residual u, that a quadratic norm witness exists exactly
+when k is even. `witnessed_adic_norm_iff` gives the equivalent
+even-exponent factorization criterion from a supplied finite nonzero
+coordinate of p. Zero is a norm; `adic_norm_zero_or_even` combines
+the branches under the explicit decision p=0 or a witnessed nonzero
+finite coordinate. The abstract proposition p≠0 is not converted to
+a finite witness by a classical principle. This scope is the
+unramified nonsplit quadratic family, not general adic pseudocharacters.
+
+The positive criterion gives actual weighted-group trace
+representations over Z (`adic_even_weight_realization`); an actual
+norm witness also projects to coherent weighted-unit realizations
+(`adic_norm_weighted_limit_realization`). The normalized companion
+anchor with traceless orthogonality and determinant −π^k u forces k
+even (`adic_companion_weight_even`). No general passage from an
+arbitrary trace to that companion/weighted algebra is proved here.
+The actual 3-adic fixtures exclude the norm π·1 and realize the norm
+π²·1 and its weighted trace representation, with δ=2.
+
+**Independent valuation controls (COMPUTED).**
+`tests/test_adic_norm_valuation.py` compares canonical residues,
+next-coordinate division, cancellation and first nonzero coordinate
+over 3, 5 and 7 through four levels, including the terminal-level
+collision and same-level truncation controls. It exhaustively
+enumerates quadratic pairs modulo ℓ³ for nonsquare δ=2,2,3, checking
+the bounded norm valuation against twice the minimum coordinate
+valuation, with a split-parameter counterexample. For every unit
+target modulo ℓ⁴ it computes compatible inverses and norm witnesses
+from a residual norm witness using exact integer Newton corrections,
+checks the target at each level and checks square scaling. These
+are bounded instances of the preceding Lean theorems, not a proof
+by search of the infinite norm classification. All 40 new named
+declarations are included in the axiom audit.
+
 **Remaining LG-R11 boundaries.** The split and nonsplit unit-pairing
 integral reconstruction/uniqueness, coordinatewise continuity and
 inverse-limit coefficient ring are now PROVED in their explicit
 hypotheses. The unrestricted residually reducible claim is REFUTED,
-not a backlog obligation. Remaining research is to prove uniformizer factorization and
-construct coherent unit-norm witnesses over the literal adic ring,
-then to characterize which arbitrary nonunit-pairing or repeated-root
-traces admit a base-ring or base-field realization (including a
-general companion/weighted-algebra adapter and integral lattice
-conjugacy),
+not a backlog obligation. Witnessed uniformizer factorization and
+coherent unit-norm lifting now yield the exact even-exponent norm
+criterion in the stated nonsplit family. Remaining research is to
+characterize which arbitrary nonunit-pairing or repeated-root traces
+admit a base-ring or base-field realization (including a general
+companion/weighted-algebra adapter and integral lattice conjugacy),
 to instantiate concrete Galois/continuous excursion input, and to
 bind the inverse-limit integer ring to an explicit fraction-field
 construction/valuation when needed. The geometric origin of genuine
